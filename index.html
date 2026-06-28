@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>VPN Secure</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        * { margin: 0; padding: 0; overflow: hidden; }
+        body { background: #000; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        
+        #video-wrapper {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        video {
+            width: 100vh; height: 100vw; object-fit: cover;
+            transform: rotate(90deg);
+        }
+        
+        #start-btn {
+            position: absolute; z-index: 9999;
+            padding: 20px 40px; font-size: 20px;
+            background: #34c759; color: white; border-radius: 10px;
+            border: none; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="video-wrapper">
+        <button id="start-btn" onclick="startPrank()">⚡ តភ្ជាប់ VPN</button>
+        <video id="prank-video" playsinline>
+            <source src="vpn.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <script>
+        const video = document.getElementById('prank-video');
+        const btn = document.getElementById('start-btn');
+
+        function startPrank() {
+            // បង្ខំ Fullscreen (ដំណើរការទាំង iOS/Android)
+            document.documentElement.requestFullscreen?.().catch(()=>{});
+            
+            // បង្ខំ Landscape
+            screen.orientation?.lock?.('landscape').catch(()=>{});
+
+            video.play();
+            btn.style.display = 'none';
+        }
+        
+        // នៅពេលវីដេអូដើរចប់ ទើបឱ្យបិទ
+        video.addEventListener('ended', () => {
+            document.exitFullscreen?.().catch(()=>{});
+            window.location.reload(); // សារ៉េឡើងវិញ
+        });
+    </script>
+</body>
+</html>
